@@ -1,0 +1,13 @@
+diff --git a/crates/merman-export/src/fonts/registry.rs b/crates/merman-export/src/fonts/registry.rs
+index f80ae47ef..a5e12e889 100644
+--- a/crates/merman-export/src/fonts/registry.rs
++++ b/crates/merman-export/src/fonts/registry.rs
+@@ -195,7 +195,7 @@ impl FontSourceRegistry {
+             let occupied = self.initial.bytes.saturating_add(state.bytes);
+             let mut bytes = Vec::new();
+             read_bounded_into(
+-                &path,
++                &key_path,
+                 limits.max_bytes.saturating_sub(occupied),
+                 control,
+                 OperationPhase::Layout,
